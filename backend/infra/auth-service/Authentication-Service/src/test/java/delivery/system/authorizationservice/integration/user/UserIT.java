@@ -64,7 +64,7 @@ public  class UserIT extends BaseIntegrationTest {
     public void createUser_shouldReturn400_whenPasswordIsMissing()throws Exception {
         givenAdminSetup();
         AddUserRequest request = new AddUserRequest();
-        request.setUsername("chiheb");
+        request.setUsername("shadha");
         request.setPassword(null);
         request.setRoles(List.of("ADMIN"));
         mockMvc.perform(post("/api/v1/users")
@@ -79,7 +79,7 @@ public  class UserIT extends BaseIntegrationTest {
     public void createUser_shouldReturn409_whenUsernameAlreadyExists()throws Exception {
         givenAdminSetup();
         AddUserRequest request = new AddUserRequest();
-        request.setUsername("chiheb");
+        request.setUsername("shadha");
         request.setPassword("password");
         request.setRoles(List.of("ADMIN"));
         RequestBuilder requestBuilder = MockMvcRequestBuilders.post("/api/v1/users")
@@ -98,7 +98,7 @@ public  class UserIT extends BaseIntegrationTest {
     public void createUser_shouldReturn404_whenRoleNotFound()throws Exception {
         givenAuthorityExists("user:read");
         AddUserRequest request = new AddUserRequest();
-        request.setUsername("chiheb");
+        request.setUsername("shadha");
         request.setPassword("password");
         request.setRoles(List.of("ADMIN"));
         mockMvc.perform(post("/api/v1/users")
@@ -113,7 +113,7 @@ public  class UserIT extends BaseIntegrationTest {
     public void createUser_shouldReturn401_whenNoToken()throws Exception {
         givenAdminSetup();
         AddUserRequest request = new AddUserRequest();
-        request.setUsername("chiheb");
+        request.setUsername("shadha");
         request.setPassword("password");
         request.setRoles(List.of("ADMIN"));
         mockMvc.perform(post("/api/v1/users")
@@ -126,7 +126,7 @@ public  class UserIT extends BaseIntegrationTest {
     public void createUser_shouldReturn403_whenNotAdmin()throws Exception {
         givenAdminSetup();
         AddUserRequest request = new AddUserRequest();
-        request.setUsername("chiheb");
+        request.setUsername("shadha");
         request.setPassword("password");
         request.setRoles(List.of("ADMIN"));
         mockMvc.perform(post("/api/v1/users")
@@ -142,7 +142,7 @@ public  class UserIT extends BaseIntegrationTest {
     public void registerUser_shouldReturn201_whenUserIsRegistered()throws Exception {
         givenUserSetup();
         AddUserRequest request = new AddUserRequest();
-        request.setUsername("chiheb");
+        request.setUsername("shadha");
         request.setPassword("password");
         mockMvc.perform(post("/api/v1/users/register")
                 .contentType(MediaType.APPLICATION_JSON)
@@ -167,7 +167,7 @@ public  class UserIT extends BaseIntegrationTest {
     public void registerUser_shouldReturn400_whenPasswordIsMissing()throws Exception {
         givenUserSetup();
         AddUserRequest request = new AddUserRequest();
-        request.setUsername("chiheb");
+        request.setUsername("shadha");
         request.setPassword(null);
         mockMvc.perform(post("/api/v1/users/register")
                         .contentType(MediaType.APPLICATION_JSON)
@@ -180,7 +180,7 @@ public  class UserIT extends BaseIntegrationTest {
     public void registerUser_shouldReturn409_whenUsernameAlreadyExists()throws Exception {
         givenUserSetup();
         AddUserRequest request = new AddUserRequest();
-        request.setUsername("chiheb");
+        request.setUsername("shadha");
         request.setPassword("password");
         RequestBuilder requestBuilder = MockMvcRequestBuilders.post("/api/v1/users/register")
                 .contentType(MediaType.APPLICATION_JSON)
@@ -199,7 +199,7 @@ public  class UserIT extends BaseIntegrationTest {
     public void registerUser_shouldReturn404_whenRoleNotFound()throws Exception {
         givenAuthorityExists("user:read");
         AddUserRequest request = new AddUserRequest();
-        request.setUsername("chiheb");
+        request.setUsername("shadha");
         request.setPassword("password");
         mockMvc.perform(post("/api/v1/users/register")
                 .contentType(MediaType.APPLICATION_JSON)

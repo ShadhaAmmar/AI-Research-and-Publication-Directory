@@ -7,12 +7,12 @@ server:
   forward-headers-strategy: framework
   ssl:
     enabled: ${SSL_ENABLED:true}
-    key-store: ${SSL_KEYSTORE:/home/chihebellefi/certs/keystore.p12}
+    key-store: ${SSL_KEYSTORE:/home/shadhaammar/certs/keystore.p12}
     key-store-password: ${SSL_KEYSTORE_PASSWORD:password}
     key-store-type: PKCS12
     key-alias: ${SSL_KEY_ALIAS:tomcat}
     # Trust store for connecting to Eureka
-    trust-store: ${SSL_TRUSTSTORE:/home/chihebellefi/certs/keystore.p12}
+    trust-store: ${SSL_TRUSTSTORE:/home/shadhaammar/certs/keystore.p12}
     trust-store-password: ${SSL_TRUSTSTORE_PASSWORD:password}
     trust-store-type: PKCS12
 
@@ -45,11 +45,11 @@ eureka:
       socket-timeout: 10000
     tls:
       enabled: true
-      key-store: file:/home/chihebellefi/certs/keystore.p12
+      key-store: file:/home/shadhaammar/certs/keystore.p12
       key-store-type: PKCS12
       key-store-password: ${SSL_KEYSTORE_PASSWORD:password}
       key-password: ${SSL_KEY_PASSWORD:password}
-      trust-store: file:/home/chihebellefi/certs/keystore.p12
+      trust-store: file:/home/shadhaammar/certs/keystore.p12
       trust-store-password: ${SSL_TRUSTSTORE_PASSWORD:password}
       trust-store-type: PKCS12
     eureka-server-connect-timeout-seconds: 5

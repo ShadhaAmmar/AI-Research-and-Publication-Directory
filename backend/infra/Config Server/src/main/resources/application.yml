@@ -19,7 +19,7 @@ spring:
           kv-version: 2
           default-key: application
         git:
-          uri: git@github.com:Chiheb-Ellefi/projet_web.git
+          uri: git@github.com:ShadhaAmmar/AI-Research-and-Publication-Directory.git
           passphrase: ${GIT_PASSPHRASE:despacito123}
           skip-ssl-validation: false
           timeout: 10
@@ -33,7 +33,7 @@ spring:
           order: 2
           repos:
             infrastructure:
-              uri: git@github.com:Chiheb-Ellefi/projet_web.git
+              uri: git@github.com:ShadhaAmmar/AI-Research-and-Publication-Directory.git
               search-paths:
                 - config/INFRA/{application}
               clone-on-start: true
@@ -41,7 +41,7 @@ spring:
                 - "gateway*"
                 - "registry*"
             business:
-              uri: git@github.com:Chiheb-Ellefi/projet_web.git
+              uri: git@github.com:ShadhaAmmar/AI-Research-and-Publication-Directory.git
               search-paths:
                 - config/BL/{application}
               pattern:
